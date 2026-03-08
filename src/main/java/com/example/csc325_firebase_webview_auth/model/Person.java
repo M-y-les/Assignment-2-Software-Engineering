@@ -1,55 +1,44 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.example.csc325_firebase_webview_auth.model;
 
-/**
- *
- * @author MoaathAlrajab
- *
- *
- *
- *
- * Model:
- *
- *
- */
 public class Person {
-    private String name;
+    private String id;
+    private String firstName;
+    private String lastName;
+    private String department;
     private String major;
-    private int age;
+    private String email;
+    private String imageURL;
 
-    public Person(String name, String major, int age) {
-        this.name = name;
+    public Person() {}
+
+    public Person(String id, String firstName, String lastName, String department, String major, String email, String imageURL) {
+        this.id = id;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.department = department;
         this.major = major;
-        this.age = age;
+        this.email = email;
+        this.imageURL = imageURL;
     }
 
-    public String getName() {
-        return name;
-    }
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
 
-    public void setName(String name) {
-        this.name = name;
-    }
+    public String getFirstName() { return firstName; }
+    public void setFirstName(String firstName) { this.firstName = firstName; }
 
-    public String getMajor() {
-        return major;
-    }
+    public String getLastName() { return lastName; }
+    public void setLastName(String lastName) { this.lastName = lastName; }
 
-    public void setMajor(String major) {
-        this.major = major;
-    }
+    public String getDepartment() { return department; }
+    public void setDepartment(String department) { this.department = department; }
 
-    public int getAge() {
-        return age;
-    }
+    public String getMajor() { return major; }
+    public void setMajor(String major) { this.major = major; }
 
-    public void setAge(int age) {
-        this.age = age;
-    }
-    
-    
-    
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getImageURL() { return imageURL; }
+    public void setImageURL(String imageURL) { this.imageURL = imageURL; }
 }

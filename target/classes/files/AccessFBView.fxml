@@ -1,119 +1,98 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-        <?import javafx.geometry.Insets?>
-        <?import javafx.scene.control.Button?>
-        <?import javafx.scene.control.Menu?>
-        <?import javafx.scene.control.MenuBar?>
-        <?import javafx.scene.control.MenuItem?>
-        <?import javafx.scene.control.SeparatorMenuItem?>
-        <?import javafx.scene.control.TableColumn?>
-        <?import javafx.scene.control.TableView?>
-        <?import javafx.scene.control.TextArea?>
-        <?import javafx.scene.control.TextField?>
-        <?import javafx.scene.image.Image?>
-        <?import javafx.scene.image.ImageView?>
-        <?import javafx.scene.layout.AnchorPane?>
-        <?import javafx.scene.layout.HBox?>
-        <?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="571.0" prefWidth="894.0"
+<AnchorPane prefHeight="600.0" prefWidth="950.0"
             stylesheets="@../css/styles.css"
             xmlns="http://javafx.com/javafx/20.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.example.csc325_firebase_webview_auth.view.AccessFBView">
     <children>
 
-
-        <MenuBar layoutY="1.0" prefHeight="27.0" prefWidth="894.0" styleClass="menu-bar">
+        <MenuBar layoutY="0" prefWidth="950.0" styleClass="menu-bar">
             <menus>
-                <Menu mnemonicParsing="false" text="File">
+                <Menu text="File">
                     <items>
-                        <MenuItem mnemonicParsing="false" text="Register"  onAction="#menuRegister"/>
-                        <MenuItem mnemonicParsing="false" text="Sign In"   onAction="#menuSignIn"/>
+                        <MenuItem text="Register" onAction="#menuRegister"/>
+                        <MenuItem text="Sign In"  onAction="#menuSignIn"/>
                         <SeparatorMenuItem/>
-                        <MenuItem mnemonicParsing="false" text="Close"     onAction="#menuClose"/>
+                        <MenuItem text="Close"    onAction="#menuClose"/>
                     </items>
                 </Menu>
-                <Menu mnemonicParsing="false" text="Edit">
+                <Menu text="Edit">
                     <items>
-                        <MenuItem mnemonicParsing="false" text="Clear Fields" onAction="#menuClearFields"/>
-                        <MenuItem mnemonicParsing="false" text="Delete"       onAction="#menuDelete"/>
+                        <MenuItem text="Clear Fields" onAction="#menuClearFields"/>
+                        <MenuItem text="Delete"       onAction="#menuDelete"/>
                     </items>
                 </Menu>
-                <Menu mnemonicParsing="false" text="View">
+                <Menu text="Theme">
                     <items>
-                        <MenuItem mnemonicParsing="false" text="Web View" onAction="#switchToSecondary"/>
+                        <MenuItem text="Web View" onAction="#switchToSecondary"/>
                     </items>
                 </Menu>
-                <Menu mnemonicParsing="false" text="Help">
+                <Menu text="Help">
                     <items>
-                        <MenuItem mnemonicParsing="false" text="About" onAction="#menuAbout"/>
+                        <MenuItem text="About" onAction="#menuAbout"/>
                     </items>
                 </Menu>
             </menus>
         </MenuBar>
 
-        <HBox layoutX="6.0" layoutY="28.0" prefHeight="535.0" prefWidth="880.0">
-            <children>
+        <HBox layoutY="27.0" prefHeight="573.0" prefWidth="950.0">
 
+            <VBox alignment="TOP_CENTER" prefWidth="210.0" styleClass="sidebar">
+                <padding><Insets top="16" bottom="16" left="16" right="16"/></padding>
+                <ImageView fx:id="profileImageView"
+                           fitHeight="150.0" fitWidth="160.0"
+                           pickOnBounds="true" preserveRatio="true">
+                    <image><Image url="@profile_empty.png"/></image>
+                </ImageView>
+                <Button text="Upload Photo" styleClass="upload-btn"
+                        maxWidth="Infinity" onAction="#uploadProfilePhoto">
+                    <VBox.margin><Insets top="10"/></VBox.margin>
+                </Button>
+            </VBox>
 
-                <AnchorPane prefHeight="200.0" prefWidth="200.0">
-                    <children>
-                        <VBox alignment="CENTER" spacing="8" layoutX="10" layoutY="10">
-                            <ImageView fx:id="profileImageView"
-                                       fitHeight="150.0" fitWidth="129.0"
-                                       pickOnBounds="true" preserveRatio="true">
-                                <image><Image url="@profile_empty.png"/></image>
-                            </ImageView>
+            <TableView fx:id="personTable" prefHeight="573.0" HBox.hgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idColumn"         prefWidth="60"  text="ID"/>
+                    <TableColumn fx:id="firstNameColumn"  prefWidth="110" text="First Name"/>
+                    <TableColumn fx:id="lastNameColumn"   prefWidth="110" text="Last Name"/>
+                    <TableColumn fx:id="departmentColumn" prefWidth="120" text="Department"/>
+                    <TableColumn fx:id="majorColumn"      prefWidth="110" text="Major"/>
+                    <TableColumn fx:id="emailColumn"      prefWidth="160" text="Email"/>
+                </columns>
+            </TableView>
 
-                            <Button text="Upload Photo"
-                                    styleClass="upload-btn"
-                                    onAction="#uploadProfilePhoto"/>
-                        </VBox>
-                    </children>
-                </AnchorPane>
+            <VBox prefWidth="260.0" spacing="10.0" styleClass="right-panel">
+                <padding><Insets top="12" bottom="12" left="12" right="12"/></padding>
+                <TextField fx:id="firstNameField"  promptText="First Name"  styleClass="form-field"/>
+                <TextField fx:id="lastNameField"   promptText="Last Name"   styleClass="form-field"/>
+                <TextField fx:id="departmentField" promptText="Department"  styleClass="form-field"/>
+                <TextField fx:id="majorField"      promptText="Major"       styleClass="form-field"/>
+                <TextField fx:id="emailField"      promptText="Email"       styleClass="form-field"/>
+                <TextField fx:id="imageURLField"   promptText="imageURL"    styleClass="form-field"/>
 
+                <Button text="Clear"  styleClass="action-btn" maxWidth="Infinity" onAction="#clearRecord"/>
+                <Button fx:id="writeButton" text="Add" styleClass="action-btn" maxWidth="Infinity" onAction="#addRecord"/>
+                <Button text="Delete" styleClass="action-btn" maxWidth="Infinity" onAction="#deleteRecord"/>
+                <Button text="Edit"   styleClass="action-btn" maxWidth="Infinity" onAction="#editRecord"/>
+            </VBox>
 
-                <VBox prefHeight="535.0" prefWidth="551.0">
-                    <children>
-                        <TextArea fx:id="outputField" prefHeight="140.0" prefWidth="514.0"/>
-
-
-                        <TableView fx:id="personTable" prefHeight="380.0" prefWidth="514.0">
-                            <columns>
-                                <TableColumn fx:id="nameColumn"  prefWidth="170.0" text="Name"/>
-                                <TableColumn fx:id="majorColumn" prefWidth="172.0" text="Major"/>
-                                <TableColumn fx:id="ageColumn"   prefWidth="100.0" text="Age"/>
-                            </columns>
-                        </TableView>
-                    </children>
-                </VBox>
-
-
-                <VBox prefHeight="535.0" prefWidth="241.0" spacing="10.0">
-                    <children>
-                        <TextField fx:id="nameField"  promptText="Name"  prefHeight="25.0" prefWidth="272.0"/>
-                        <TextField fx:id="majorField" promptText="Major"/>
-                        <TextField fx:id="ageField"   promptText="Age"/>
-                        <HBox prefHeight="32.0" prefWidth="465.0">
-                            <children>
-                                <Button fx:id="readButton"  mnemonicParsing="false" onAction="#readRecord"
-                                        prefHeight="25.0" prefWidth="100.0" text="Read">
-                                    <HBox.margin><Insets left="10.0" right="10.0"/></HBox.margin>
-                                </Button>
-                                <Button fx:id="writeButton" mnemonicParsing="false" onAction="#addRecord"
-                                        prefHeight="25.0" prefWidth="100.0" text="Write">
-                                    <HBox.margin><Insets left="10.0" right="10.0"/></HBox.margin>
-                                </Button>
-                            </children>
-                        </HBox>
-                        <Button fx:id="switchroot" mnemonicParsing="false" onAction="#switchToSecondary"
-                                prefHeight="25.0" prefWidth="220.0" text="Switch to Web View"/>
-                    </children>
-                    <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/></padding>
-                </VBox>
-
-            </children>
         </HBox>
     </children>
 </AnchorPane>
+

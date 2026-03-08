@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="450.0" prefWidth="700.0"
+           styleClass="splash-root"
+           stylesheets="@../css/styles.css"
+           xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.csc325_firebase_webview_auth.view.SplashScreenController">
+
+    <VBox alignment="CENTER" spacing="18">
+        <padding><Insets top="80" bottom="80" left="60" right="60"/></padding>
+
+        <Label text="🔥" styleClass="splash-icon"/>
+        <Label fx:id="titleLabel"    text="CSC325 Firebase App"         styleClass="splash-title"/>
+        <Label fx:id="subtitleLabel" text="Powered by JavaFX &amp; Firebase" styleClass="splash-subtitle"/>
+
+        <VBox alignment="CENTER" spacing="6">
+            <ProgressBar fx:id="progressBar" prefWidth="320" progress="0" styleClass="splash-progress"/>
+            <Label text="Loading…" styleClass="splash-loading-text"/>
+        </VBox>
+    </VBox>
+
+</StackPane>
